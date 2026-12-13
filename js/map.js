@@ -14,12 +14,13 @@ mapIntroDismiss.addEventListener("click", () => {
   mapIntro.hidden = true;
 });
 
-// Remonte les parents jusqu'à trouver un id ISO à 2 lettres (ex. "fr")
-function getCountryCodeFromElement(element) {
+// Remonte les parents pour trouver tous les identifiants potentiels du pays.
+function getCountryIdentifiersFromElement(element) {
+  const identifiers = [];
   for (let el = element; el && el.tagName !== "svg"; el = el.parentElement) {
-    if (/^[a-z]{2}$/i.test(el.id)) return el.id.toUpperCase(); // = champ cca2 de l'API
+    if (el.id) identifiers.push(el.id);
   }
-  return null;
+  return identifiers;
 }
 
 async function loadMap() {
@@ -36,8 +37,13 @@ async function loadMap() {
   svg.setAttribute("role", "img");
   svg.setAttribute("aria-label", "Carte du monde : cliquez sur un pays");
   svg.addEventListener("click", (event) => {
-    const code = getCountryCodeFromElement(event.target);
+    const identifiers = getCountryIdentifiersFromElement(event.target);
+    const code = identifiers
+      .map((identifier) => countryLookup.get(normalizeName(identifier)))
+      .find(Boolean);
+
     if (code) goToCountryPage(code);
+    else if (identifiers.length) showStatus(`Pays non reconnu sur la carte : ${identifiers[0]}`);
   });
   // TODO : infobulle au survol (<title> dans chaque path ou élément dédié)
   // TODO : mobile (boutons +/- qui modifient le viewBox ?)
@@ -45,6 +51,7 @@ async function loadMap() {
 
 async function loadSearch() {
   countries = await getAllCountries();
+  buildCountryLookup();
   datalist.innerHTML = countries
     .map((c) => `<option value="${c.name.common}">`)
     .join("");
@@ -57,6 +64,52 @@ searchForm.addEventListener("submit", (event) => {
   if (found) goToCountryPage(found.cca2);
   else showStatus("Aucun pays trouvé avec ce nom.");
 });
+
+let countryLookup = new Map();
+
+function normalizeName(value) {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function buildCountryLookup() {
+  countryLookup = new Map();
+
+  for (const country of countries) {
+    const names = [country.name.common, country.name.official, country.cca2, country.cca3];
+
+    for (const translations of Object.values(country.translations || {})) {
+      names.push(translations.common, translations.official);
+    }
+
+    for (const name of names) {
+      if (name) countryLookup.set(normalizeName(name), country.cca2);
+    }
+  }
+
+  const aliases = {
+    usa: "US",
+    "united states": "US",
+    uk: "GB",
+    "united kingdom": "GB",
+    russie: "RU",
+    russia: "RU",
+    congo: "CG",
+    "republique democratique du congo": "CD",
+    "sud coree": "KR",
+    "coree du sud": "KR",
+    "nord coree": "KP",
+    "coree du nord": "KP",
+  };
+
+  for (const [name, code] of Object.entries(aliases)) {
+    countryLookup.set(normalizeName(name), code);
+  }
+}
 
 try {
   await Promise.all([loadMap(), loadSearch()]);
