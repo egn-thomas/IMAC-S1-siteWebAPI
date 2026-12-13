@@ -1,0 +1,8 @@
+<!-- PLACEHOLDER pour tester le clic. Remplace par une vraie carte du monde (ex. BlankMap-World.svg
+     sur Wikimedia Commons) dont les <path> ont pour id le code ISO à 2 lettres (fr, de, es…). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200">
+  <path id="es" d="M20 120 L90 120 L90 170 L20 170 Z"><title>Espagne</title></path>
+  <path id="fr" d="M100 70 L170 70 L170 120 L100 120 Z"><title>France</title></path>
+  <path id="de" d="M180 50 L240 50 L240 110 L180 110 Z"><title>Allemagne</title></path>
+  <path id="it" d="M180 120 L230 120 L230 180 L180 180 Z"><title>Italie</title></path>
+</svg>

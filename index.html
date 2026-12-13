@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Atlas des pays – Carte</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/map.js"></script>
+  </head>
+  <body class="home-page">
+    <a class="skip-link" href="#main-content">Aller au contenu</a>
+
+    <header class="site-header">
+      <a class="site-title" href="index.html">Atlas des pays</a>
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html" aria-current="page">Carte</a></li>
+          <li><a href="countries.html">Liste des pays</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <figure class="map-figure">
+        <div class="map-stage">
+          <div id="map-container"></div>
+          <div class="map-intro" id="map-intro">
+            <button
+              class="map-intro-dismiss"
+              id="map-intro-dismiss"
+              type="button"
+              aria-label="Afficher la carte"
+            ></button>
+            <div class="map-intro-copy">
+              <h1>Explorez le monde</h1>
+              <p>Cliquez pour découvrir la carte</p>
+            </div>
+          </div>
+        </div>
+      </figure>
+      <form id="search-form" role="search">
+        <label for="search-input">Rechercher un pays</label>
+        <input id="search-input" list="countries-datalist" autocomplete="off" />
+        <datalist id="countries-datalist"></datalist>
+        <button type="submit">Voir le pays</button>
+      </form>
+      <p id="status" role="status"></p>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Sources : <a href="https://github.com/mledoze/countries">pays</a> ·
+        <a href="https://data.worldbank.org/indicator/SP.POP.TOTL"
+          >populations</a
+        >
+        · <a href="https://flagcdn.com">drapeaux</a>
+      </p>
+    </footer>
+  </body>
+</html>

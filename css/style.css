@@ -1,0 +1,225 @@
+/* Variables : change les couleurs/polices ici */
+:root {
+  --color-bg-base: #f0f0f0;
+  --color-bg-dark: #032b29;
+  --color-bg-saturated: #fc5900;
+
+  --color-text-dark: #032b29;
+  --color-text-light: #eafdfc;
+
+  --base-color: #fc5900;
+  --color-accent: #2bd6d0;
+  --color-border: #fab287;
+
+  --font-main: system-ui, sans-serif;
+
+  --gap: 1rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  font-family: var(--font-main);
+  color: var(--color-text-dark);
+  background: var(--color-bg-light);
+}
+
+main {
+  flex: 1;
+  padding: var(--gap);
+} /* occupe toute la hauteur */
+
+.home-page .site-header {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  background: var(--color-bg-dark);
+}
+
+.home-page main {
+  padding: 0;
+}
+
+a {
+  color: var(--base-color);
+}
+
+:focus-visible {
+  outline: 3px solid var(--base-color);
+  outline-offset: 2px;
+}
+
+.skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: var(--gap);
+  padding: var(--gap);
+
+  background: var(--color-bg-dark);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-title {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-header ul {
+  display: flex;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer {
+  padding: var(--gap);
+  text-align: center;
+}
+
+/* Carte d'accueil */
+.map-figure {
+  margin: 0;
+}
+
+.map-stage {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 320px;
+  overflow: hidden;
+}
+
+#map-container {
+  position: absolute;
+  inset: 0;
+}
+
+#map-container svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.map-intro {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--color-text-light);
+  background: rgb(0 0 0 / 70%);
+}
+
+.map-intro[hidden] {
+  display: none;
+}
+
+.map-intro-dismiss {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.map-intro-copy {
+  z-index: 1;
+  text-align: center;
+  pointer-events: none;
+}
+
+.map-intro-copy h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  font-weight: 600;
+}
+
+.map-intro-copy p {
+  margin: 1rem 0 0;
+  font-size: 1rem;
+}
+
+.map-figure figcaption {
+  padding: var(--gap);
+}
+
+#map-container path {
+  fill: var(--color-bg-saturated);
+  stroke: var(--color-bg-dark);
+  stroke-width: 0.5;
+  cursor: pointer;
+}
+
+#map-container path:hover {
+  fill: var(--color-accent);
+}
+
+/* Liste de pays */
+.country-grid {
+  display: grid;
+  gap: var(--gap);
+  padding: 0;
+  list-style: none;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+.country-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: var(--gap);
+}
+.country-card img {
+  width: 100%;
+  height: 100px;
+  object-fit: contain;
+}
+
+/* Fiche pays */
+.country-layout {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 800px) {
+  .country-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Dataviz */
+.bar-chart {
+  padding: 0;
+  list-style: none;
+}
+.bar-chart meter {
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

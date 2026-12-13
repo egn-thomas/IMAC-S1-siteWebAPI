@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Atlas des pays – Liste</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/countries.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Aller au contenu</a>
+    <header class="site-header">
+      <a class="site-title" href="index.html">Atlas des pays</a>
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Carte</a></li>
+          <li>
+            <a href="countries.html" aria-current="page">Liste des pays</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main-content">
+      <h1>Tous les pays</h1>
+      <form id="filter-form" role="search">
+        <label for="filter-name">Nom du pays</label>
+        <input id="filter-name" type="search" />
+        <label for="filter-region">Région</label>
+        <select id="filter-region">
+          <option value="">Toutes</option>
+          <option>Africa</option>
+          <option>Americas</option>
+          <option>Asia</option>
+          <option>Europe</option>
+          <option>Oceania</option>
+          <option>Antarctic</option>
+        </select>
+      </form>
+      <p id="status" role="status"></p>
+      <ul id="countries-list" class="country-grid"></ul>
+    </main>
+    <footer class="site-footer">
+      <p>
+        Sources : <a href="https://github.com/mledoze/countries">pays</a> ·
+        <a href="https://data.worldbank.org/indicator/SP.POP.TOTL"
+          >populations</a
+        >
+        · <a href="https://flagcdn.com">drapeaux</a>
+      </p>
+    </footer>
+  </body>
+</html>
