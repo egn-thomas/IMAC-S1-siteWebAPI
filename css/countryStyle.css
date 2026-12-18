@@ -1,3 +1,7 @@
+body {
+  padding: 2%;
+}
+
 .countryHeader {
   display: flex;
   align-items: center;
@@ -53,4 +57,24 @@
 
 .neighborName {
   font-size: 1.5vw;
+}
+
+.backButton {
+  background-color: #032b29;
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  text-decoration: none;
+  align-self: flex-start;
+  margin: 20px;
+}
+
+.infoCard h2 {
+  font-size: 2vw;
+  font-weight: normal;
+}
+
+.infoCard p {
+  font-size: 1.5vw;
+  font-weight: bold;
 }
