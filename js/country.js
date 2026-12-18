@@ -1,12 +1,19 @@
 // Affiche les données du pays demandées par ?code=FR au format JSON brut.
 import { getCountry } from "./api.js";
 
-const output = document.getElementById("country-json");
+//const output = document.getElementById("country-json");
 const code = new URLSearchParams(window.location.search).get("code");
+const outName = document.getElementById("countryName");
+const outFlag = document.getElementById("countryFlag");
 
-function showJson(data) {
-  output.textContent = JSON.stringify(data, null, 2);
+function showCountry(data) {
+  outName.textContent = data.name.common;
+  outFlag.src = data.flags.svg;
 }
+
+//function showJson(data) {
+//  output.textContent = JSON.stringify(data, null, 2);
+//}
 
 if (!code) {
   showJson({ error: "Aucun code pays fourni dans l'URL." });
@@ -14,7 +21,8 @@ if (!code) {
   try {
     const country = await getCountry(code);
     document.title = `Données du pays : ${country.name.common}`;
-    showJson(country);
+    //  showJson(country);
+    showCountry(country);
   } catch (error) {
     showJson({ error: error.message });
   }
