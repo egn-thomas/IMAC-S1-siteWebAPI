@@ -27,7 +27,6 @@ puis ouvrir http://localhost:8000
 
 ## Reste à faire
 
-- [ ] Remplacer `assets/world.svg` par une vraie carte (noter la source/licence ici)
 - [ ] `filterCountries()` et tri dans `countries.js`
 - [ ] Compléter `renderInfos`, choisir les données de `renderChart`, faire `renderShape`
 - [ ] Responsive (desktop + mobile), accessibilité, tests au clavier
