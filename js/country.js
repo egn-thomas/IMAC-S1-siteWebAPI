@@ -20,7 +20,11 @@ function showCountry(data) {
 
 function showNeighbors(neighbors) {
   for (const neighbor of neighbors) {
-    console.log(neighbor.name.common);
+    const card = document.createElement("div");
+
+    card.textContent = neighbor.name.common;
+
+    outNeighbors.appendChild(card);
   }
 }
 
