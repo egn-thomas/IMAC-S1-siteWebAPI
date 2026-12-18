@@ -9,7 +9,6 @@ const triSelect = document.getElementById("tri");
 let allCountries = [];
 
 function filterCountries() {
-  // TODO : filtrer allCountries selon nameInput.value et regionSelect.value
   let allCountriesFilter = [];
   for (const country of allCountries) {
     const input = nameInput.value.toLowerCase();
@@ -49,7 +48,6 @@ function renderCountries(countries) {
     list.append(item);
   }
   showStatus(`${countries.length} pays affichés`);
-  // TODO : tri (nom, population, superficie) 
 }
 
 function refresh() {
