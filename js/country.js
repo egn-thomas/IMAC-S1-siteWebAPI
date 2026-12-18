@@ -21,8 +21,15 @@ function showCountry(data) {
 function showNeighbors(neighbors) {
   for (const neighbor of neighbors) {
     const card = document.createElement("div");
+    const flag = document.createElement("img");
+    const name = document.createElement("p");
+    card.className = "neighborCard"; //ok je suis sauvé on peut déclarer une classe en js, pour une raison obscur sur chrome ça marche pas, enfaite c'est le cache de windows
+    name.className = "neighborName";
+    flag.src = neighbor.flags.svg;
+    name.textContent = neighbor.name.common;
 
-    card.textContent = neighbor.name.common;
+    card.appendChild(flag);
+    card.appendChild(name);
 
     outNeighbors.appendChild(card);
   }

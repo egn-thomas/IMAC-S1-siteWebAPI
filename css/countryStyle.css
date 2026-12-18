@@ -30,3 +30,27 @@
   padding: 20px;
   border-radius: 15px;
 }
+
+#countryNeighbors {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+}
+
+.neighborCard {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  background-color: #f0f0f0;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+.neighborCard img {
+  width: 20%;
+}
+
+.neighborName {
+  font-size: 1.5vw;
+}
