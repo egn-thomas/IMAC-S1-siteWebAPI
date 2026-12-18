@@ -1,5 +1,5 @@
 // Affiche les données du pays demandées par ?code=FR au format JSON brut.
-import { getCountry } from "./api.js";
+import { getCountry, getCountriesByCodes } from "./api.js";
 
 //const output = document.getElementById("country-json");
 const code = new URLSearchParams(window.location.search).get("code");
@@ -8,13 +8,20 @@ const outFlag = document.getElementById("countryFlag");
 const outArea = document.getElementById("countryArea");
 const outCapital = document.getElementById("countryCapital");
 const outPopulation = document.getElementById("countryPopulation");
+const outNeighbors = document.getElementById("countryNeighbors");
 
 function showCountry(data) {
   outName.textContent = data.name.common;
   outFlag.src = data.flags.svg;
-  outArea.textContent = data.area;
+  outArea.textContent = data.area + " KM²";
   outCapital.textContent = data.capital;
   outPopulation.textContent = data.population;
+}
+
+function showNeighbors(neighbors) {
+  for (const neighbor of neighbors) {
+    console.log(neighbor.name.common);
+  }
 }
 
 //function showJson(data) {
@@ -26,9 +33,13 @@ if (!code) {
 } else {
   try {
     const country = await getCountry(code);
+    const neighbors = await getCountriesByCodes(country.borders);
     document.title = `Données du pays : ${country.name.common}`;
     //  showJson(country);
     showCountry(country);
+    console.log(country.borders);
+    console.log(neighbors);
+    showNeighbors(neighbors);
   } catch (error) {
     showJson({ error: error.message });
   }
