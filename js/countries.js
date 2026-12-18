@@ -9,7 +9,17 @@ let allCountries = [];
 
 function filterCountries() {
   // TODO : filtrer allCountries selon nameInput.value et regionSelect.value
-  return allCountries;
+  let allCountriesFilter = [];
+  for(const country of allCountries){
+    const input = nameInput.value.toLowerCase();
+    const current_country = country.name.common.toLowerCase();
+    if(current_country.includes(input)){
+      if(regionSelect.value == country.region || regionSelect.value == ""){
+        allCountriesFilter.push(country);
+      }
+    }
+  }
+  return allCountriesFilter;
 }
 
 function renderCountries(countries) {
@@ -24,7 +34,7 @@ function renderCountries(countries) {
     list.append(item);
   }
   showStatus(`${countries.length} pays affichés`);
-  // TODO : tri (nom, population, superficie)
+  // TODO : tri (nom, population, superficie) 
 }
 
 function refresh() {
