@@ -5,10 +5,16 @@ import { getCountry } from "./api.js";
 const code = new URLSearchParams(window.location.search).get("code");
 const outName = document.getElementById("countryName");
 const outFlag = document.getElementById("countryFlag");
+const outArea = document.getElementById("countryArea");
+const outCapital = document.getElementById("countryCapital");
+const outPopulation = document.getElementById("countryPopulation");
 
 function showCountry(data) {
   outName.textContent = data.name.common;
   outFlag.src = data.flags.svg;
+  outArea.textContent = data.area;
+  outCapital.textContent = data.capital;
+  outPopulation.textContent = data.population;
 }
 
 //function showJson(data) {
