@@ -1,0 +1,80 @@
+body {
+  padding: 2%;
+}
+
+.countryHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background-color: #032b29;
+  color: white;
+  padding: 40px;
+  border-radius: 15px;
+}
+
+#countryFlag {
+  width: 20%;
+  height: auto;
+}
+
+#countryName {
+  font-size: 5vw;
+}
+
+.countryInfos {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.infoCard {
+  background-color: #f0f0f0;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+#countryNeighbors {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+}
+
+.neighborCard {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  background-color: #f0f0f0;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+.neighborCard img {
+  width: 20%;
+}
+
+.neighborName {
+  font-size: 1.5vw;
+}
+
+.backButton {
+  background-color: #032b29;
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  text-decoration: none;
+  align-self: flex-start;
+  margin: 20px;
+}
+
+.infoCard h2 {
+  font-size: 2vw;
+  font-weight: normal;
+}
+
+.infoCard p {
+  font-size: 1.5vw;
+  font-weight: bold;
+}
