@@ -128,6 +128,12 @@ a {
   place-items: center;
   color: var(--color-text-light);
   background: rgb(0 0 0 / 70%);
+  transition: opacity 500ms ease;
+}
+
+.map-intro.is-fading-out {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .map-intro[hidden] {
@@ -166,14 +172,48 @@ a {
 }
 
 #map-container path {
-  fill: var(--color-bg-saturated);
-  stroke: var(--color-bg-dark);
+  fill: var(--color-bg-dark);
+  stroke: #daf0fd;
   stroke-width: 0.5;
   cursor: pointer;
 }
 
 #map-container path:hover {
   fill: var(--color-accent);
+}
+
+/* Sur mobile, trois cartes juxtaposées permettent un défilement horizontal continu. */
+#map-container svg:not(:first-child) {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .map-stage {
+    min-height: 0;
+  }
+
+  #map-container {
+    display: flex;
+    width: 100%;
+    inset: 0 auto 0 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  #map-container::-webkit-scrollbar {
+    display: none;
+  }
+
+  #map-container svg,
+  #map-container svg:not(:first-child) {
+    display: block;
+    flex: 0 0 auto;
+    width: auto;
+    height: 100%;
+  }
 }
 
 /* Liste de pays */

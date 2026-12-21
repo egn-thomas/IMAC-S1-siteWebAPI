@@ -1,5 +1,6 @@
 // Graphiques faits main (aucune librairie autorisée).
 // items : [{ label: "France", value: 68000000 }, ...]
+// Dessine un graphique en barres ou un message si aucune donnée n’est disponible.
 export function drawBarChart(container, items, title) {
   if (items.length === 0) {
     container.innerHTML = `<figcaption>${title}</figcaption><p>Données indisponibles.</p>`;

@@ -5,33 +5,57 @@
     <link rel="stylesheet" href="css/countryStyle.css" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Données du pays</title>
+    <title>Données du pays – Atlas des pays</title>
     <script type="module" src="js/country.js"></script>
   </head>
   <body>
-    <div class="countryHeader">
-      <h1 id="countryName"></h1>
-      <img id="countryFlag" alt="drapeauDuPays" />
-    </div>
-    <div class="countryInfos">
-      <div class="infoCard">
-        <h2>Population</h2>
-        <p id="countryPopulation"></p>
-      </div>
+    <a class="skip-link" href="#main-content">Aller au contenu</a>
 
-      <div class="infoCard">
-        <h2>Superficie</h2>
-        <p id="countryArea"></p>
-      </div>
+    <header class="site-header">
+      <a class="site-title" href="index.html">Atlas des pays</a>
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Carte</a></li>
+          <li><a href="countries.html">Liste des pays</a></li>
+        </ul>
+      </nav>
+    </header>
 
-      <div class="infoCard">
-        <h2>Capitale</h2>
-        <p id="countryCapital"></p>
+    <main id="main-content">
+      <div class="countryHeader">
+        <h1 id="countryName"></h1>
+        <img id="countryFlag" alt="drapeauDuPays" />
       </div>
-    </div>
-    <h2>Pays voisins</h2>
+      <div class="countryInfos">
+        <div class="infoCard">
+          <h2>Population</h2>
+          <p id="countryPopulation"></p>
+        </div>
 
-    <div id="countryNeighbors"></div>
-    <a class="backButton" href="index.html"> ← Retour à la carte </a>
+        <div class="infoCard">
+          <h2>Superficie</h2>
+          <p id="countryArea"></p>
+        </div>
+
+        <div class="infoCard">
+          <h2>Capitale</h2>
+          <p id="countryCapital"></p>
+        </div>
+      </div>
+      <h2>Pays voisins</h2>
+
+      <div id="countryNeighbors"></div>
+      <a class="backButton" href="index.html"> ← Retour à la carte </a>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Sources : <a href="https://github.com/mledoze/countries">pays</a> ·
+        <a href="https://data.worldbank.org/indicator/SP.POP.TOTL"
+          >populations</a
+        >
+        · <a href="https://flagcdn.com">drapeaux</a>
+      </p>
+    </footer>
   </body>
 </html>

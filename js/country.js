@@ -10,6 +10,7 @@ const outCapital = document.getElementById("countryCapital");
 const outPopulation = document.getElementById("countryPopulation");
 const outNeighbors = document.getElementById("countryNeighbors");
 
+// Insère les principales données du pays dans les éléments de sa fiche.
 function showCountry(data) {
   outName.textContent = data.name.common;
   outFlag.src = data.flags.svg;
@@ -18,6 +19,7 @@ function showCountry(data) {
   outPopulation.textContent = data.population;
 }
 
+// Crée une carte et un lien vers la fiche de chaque pays voisin.
 function showNeighbors(neighbors) {
   for (const neighbor of neighbors) {
     const card = document.createElement("div");

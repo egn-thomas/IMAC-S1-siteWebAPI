@@ -8,6 +8,7 @@ const regionSelect = document.getElementById("filter-region");
 const triSelect = document.getElementById("tri");
 let allCountries = [];
 
+// Filtre les pays selon le nom saisi et la région sélectionnée.
 function filterCountries() {
   let allCountriesFilter = [];
   for (const country of allCountries) {
@@ -22,20 +23,22 @@ function filterCountries() {
   return allCountriesFilter;
 }
 
+// Trie les pays selon le critère choisi dans le formulaire.
 function tri(countries) {
   let allCountriesTri = [];
   if (triSelect.value == "") {
-    allCountriesTri = countries.sort((a, b) => a.name.common.localeCompare(b.name.common));;
-  }
-  else if (triSelect.value == "Population") {
+    allCountriesTri = countries.sort((a, b) =>
+      a.name.common.localeCompare(b.name.common),
+    );
+  } else if (triSelect.value == "Population") {
     allCountriesTri = countries.sort((a, b) => b.population - a.population);
-  }
-  else if (triSelect.value == "Superficie") {
+  } else if (triSelect.value == "Superficie") {
     allCountriesTri = countries.sort((a, b) => b.area - a.area);
   }
   return allCountriesTri;
 }
 
+// Reconstruit la liste affichée et met à jour son nombre de résultats.
 function renderCountries(countries) {
   list.innerHTML = "";
   for (const country of countries) {
@@ -50,8 +53,9 @@ function renderCountries(countries) {
   showStatus(`${countries.length} pays affichés`);
 }
 
+// Applique à nouveau le filtre et le tri après un changement de contrôle.
 function refresh() {
-  const sort = tri(filterCountries())
+  const sort = tri(filterCountries());
   renderCountries(sort);
 }
 
