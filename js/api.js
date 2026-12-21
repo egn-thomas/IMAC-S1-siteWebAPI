@@ -68,9 +68,3 @@ export async function getCountriesByCodes(codes) {
   const countries = await loadCountries();
   return countries.filter((country) => normalizedCodes.has(country.cca3));
 }
-
-// Renvoie les pays appartenant à la région demandée.
-export async function getCountriesByRegion(region) {
-  const countries = await loadCountries();
-  return countries.filter((country) => country.region === region);
-}

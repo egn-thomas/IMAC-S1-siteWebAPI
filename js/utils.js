@@ -4,11 +4,6 @@ export function formatNumber(number) {
   return number.toLocaleString("fr-FR");
 }
 
-// Lit le code du pays demandé dans les paramètres de l’URL.
-export function getCountryCodeFromUrl() {
-  return new URLSearchParams(window.location.search).get("code");
-}
-
 // Affiche un message dans la zone de statut de la page.
 export function showStatus(message) {
   document.getElementById("status").textContent = message;

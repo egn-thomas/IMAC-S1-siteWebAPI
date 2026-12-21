@@ -1,7 +1,6 @@
-// Affiche les données du pays demandées par ?code=FR au format JSON brut.
+// Affiche la fiche du pays demandé avec ?code=FR.
 import { getCountry, getCountriesByCodes } from "./api.js";
 
-//const output = document.getElementById("country-json");
 const code = new URLSearchParams(window.location.search).get("code");
 const outName = document.getElementById("countryName");
 const outFlag = document.getElementById("countryFlag");
@@ -26,7 +25,7 @@ function showNeighbors(neighbors) {
     const flag = document.createElement("img");
     const name = document.createElement("a");
     name.href = "country.html?code=" + neighbor.cca2;
-    card.className = "neighborCard"; //ok je suis sauvé on peut déclarer une classe en js, pour une raison obscur sur chrome ça marche pas, enfaite c'est le cache de windows
+    card.className = "neighborCard";
     name.className = "neighborName";
     flag.src = neighbor.flags.svg;
     name.textContent = neighbor.name.common;
@@ -38,23 +37,22 @@ function showNeighbors(neighbors) {
   }
 }
 
-//function showJson(data) {
-//  output.textContent = JSON.stringify(data, null, 2);
-//}
+// Affiche un message si le code du pays est absent ou si son chargement échoue.
+function showError(message) {
+  outName.textContent = message;
+  document.title = "Fiche pays indisponible";
+}
 
 if (!code) {
-  showJson({ error: "Aucun code pays fourni dans l'URL." });
+  showError("Aucun code pays fourni dans l’URL.");
 } else {
   try {
     const country = await getCountry(code);
-    const neighbors = await getCountriesByCodes(country.borders);
+    const neighbors = await getCountriesByCodes(country.borders || []);
     document.title = `Données du pays : ${country.name.common}`;
-    //  showJson(country);
     showCountry(country);
-    console.log(country.borders);
-    console.log(neighbors);
     showNeighbors(neighbors);
   } catch (error) {
-    showJson({ error: error.message });
+    showError(error.message);
   }
 }

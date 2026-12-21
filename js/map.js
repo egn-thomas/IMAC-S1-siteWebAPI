@@ -1,11 +1,8 @@
-// Page d'accueil : carte SVG cliquable + recherche par nom.
+// Page d'accueil : carte SVG cliquable.
 import { getAllCountries } from "./api.js";
-import { goToCountryPage, showStatus } from "./utils.js";
+import { goToCountryPage } from "./utils.js";
 
 const mapContainer = document.getElementById("map-container");
-const searchForm = document.getElementById("search-form");
-const searchInput = document.getElementById("search-input");
-const datalist = document.getElementById("countries-datalist");
 const mapIntro = document.getElementById("map-intro");
 const mapIntroDismiss = document.getElementById("map-intro-dismiss");
 let countries = [];
@@ -104,35 +101,17 @@ async function loadMap() {
       .find(Boolean);
 
     if (code) goToCountryPage(code);
-    else if (identifiers.length && document.getElementById("status"))
-      showStatus(`Pays non reconnu sur la carte : ${identifiers[0]}`);
   });
   mapContainer.addEventListener("scroll", keepMapContinuous, { passive: true });
   window.addEventListener("resize", centerMapOnMobile);
   centerMapOnMobile();
   // TODO : infobulle au survol (<title> dans chaque path ou élément dédié)
-  // TODO : mobile (boutons +/- qui modifient le viewBox ?)
 }
 
-// Charge les pays et remplit les suggestions du champ de recherche.
-async function loadSearch() {
+// Charge les pays pour associer les identifiants de la carte aux fiches.
+async function loadCountryData() {
   countries = await getAllCountries();
   buildCountryLookup();
-  if (datalist) {
-    datalist.innerHTML = countries
-      .map((c) => `<option value="${c.name.common}">`)
-      .join("");
-  }
-}
-
-if (searchForm && searchInput) {
-  searchForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const name = searchInput.value.trim().toLowerCase();
-    const found = countries.find((c) => c.name.common.toLowerCase() === name);
-    if (found) goToCountryPage(found.cca2);
-    else showStatus("Aucun pays trouvé avec ce nom.");
-  });
 }
 
 let countryLookup = new Map();
@@ -189,9 +168,7 @@ function buildCountryLookup() {
 }
 
 try {
-  await Promise.all([loadMap(), loadSearch()]);
+  await Promise.all([loadMap(), loadCountryData()]);
 } catch (error) {
-  const message = `Impossible de charger les données : ${error.message}`;
-  if (document.getElementById("status")) showStatus(message);
-  else console.error(message);
+  console.error(`Impossible de charger la carte ou les données : ${error.message}`);
 }

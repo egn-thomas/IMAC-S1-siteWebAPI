@@ -3,6 +3,7 @@
   --color-bg-base: #f0f0f0;
   --color-bg-dark: #032b29;
   --color-bg-saturated: #fc5900;
+  --color-surface: #ffffff;
 
   --color-text-dark: #032b29;
   --color-text-light: #eafdfc;
@@ -28,7 +29,7 @@ body {
 
   font-family: var(--font-main);
   color: var(--color-text-dark);
-  background: var(--color-bg-light);
+  background: var(--color-bg-base);
 }
 
 main {
@@ -167,10 +168,6 @@ a {
   font-size: 1rem;
 }
 
-.map-figure figcaption {
-  padding: var(--gap);
-}
-
 #map-container path {
   fill: var(--color-bg-dark);
   stroke: #daf0fd;
@@ -234,27 +231,6 @@ a {
   width: 100%;
   height: 100px;
   object-fit: contain;
-}
-
-/* Fiche pays */
-.country-layout {
-  display: grid;
-  gap: var(--gap);
-  grid-template-columns: 1fr;
-}
-@media (min-width: 800px) {
-  .country-layout {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-/* Dataviz */
-.bar-chart {
-  padding: 0;
-  list-style: none;
-}
-.bar-chart meter {
-  width: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {

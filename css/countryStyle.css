@@ -67,11 +67,7 @@
   padding: 15px;
   border-radius: 10px;
   text-decoration: none;
-  align-self: flex-start;
   margin: 20px;
-}
-
-.backButton {
   display: inline-block;
 }
 
